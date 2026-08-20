@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudySync AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f6f7ff;color:#172033}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:#fff;border-bottom:1px solid #e8e9f3;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:800;color:#4f46e5}.logo span{color:#8b5cf6}nav a{margin:0 10px;color:#536075;text-decoration:none;font-weight:600}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;background:#4f46e5;color:#fff}.btn.alt{background:#fff;color:#4f46e5;border:1px solid #d7d9ee}
+.hero{padding:70px 7%;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center;background:linear-gradient(135deg,#eef2ff,#faf5ff)}
+.badge{display:inline-block;background:#e8e7ff;color:#5145dc;padding:8px 12px;border-radius:999px;font-weight:700}.hero h1{font-size:56px;line-height:1.05;margin:18px 0}.hero p{font-size:18px;color:#667085;max-width:600px;line-height:1.6}.heroBtns{display:flex;gap:12px;margin-top:25px}.preview{background:#fff;border-radius:24px;padding:22px;box-shadow:0 20px 60px #5145dc22}.statrow{display:flex;gap:12px}.stat{flex:1;padding:14px;border-radius:16px;background:#f5f3ff}.stat b{display:block;font-size:22px}
+main{max-width:1200px;margin:auto;padding:35px 20px}.sectionTitle{margin:35px 0 15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid #ececf4;border-radius:20px;padding:20px;box-shadow:0 8px 25px #1f29370a}.card h3{margin-top:0}.muted{color:#6b7280}.progress{height:10px;background:#eceeff;border-radius:10px;overflow:hidden}.progress i{display:block;height:100%;width:64%;background:linear-gradient(90deg,#4f46e5,#8b5cf6)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tab{padding:10px 14px;border-radius:10px;border:1px solid #dddff0;background:#fff;cursor:pointer;font-weight:700}.tab.active{background:#4f46e5;color:#fff}.panel{display:none}.panel.active{display:block}.form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.form input,.form select,.form textarea{width:100%;padding:13px;border:1px solid #dfe1ef;border-radius:10px;font:inherit}.form textarea{min-height:110px;grid-column:1/-1}.result{margin-top:15px;padding:16px;border-radius:14px;background:#f8f7ff}.timeItem{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #eee}.suggestion{padding:14px;margin:10px 0;border:1px solid #e6e6f3;border-radius:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}.chat{height:280px;overflow:auto;background:#f8f8ff;padding:15px;border-radius:16px}.msg{padding:10px 13px;margin:8px 0;border-radius:12px;max-width:80%}.ai{background:#e8e7ff}.user{background:#4f46e5;color:#fff;margin-left:auto}.chatInput{display:flex;gap:10px;margin-top:10px}.chatInput input{flex:1;padding:12px;border:1px solid #dddff0;border-radius:10px}@media(max-width:800px){.hero{grid-template-columns:1fr}.hero h1{font-size:40px}.grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">StudySync <span>AI</span></div>
+<nav><a href="#dashboard">Dashboard</a><a href="#planner">Planner</a><a href="#balance">Time Balance</a><a href="#assistant">AI Assistant</a></nav>
+<button class="btn" onclick="document.querySelector('#planner').scrollIntoView({behavior:'smooth'})">Start Planning</button>
+</header>
+
+<section class="hero">
+<div>
+<div class="badge">✨ Your Personal AI Study Partner</div>
+<h1>Study smarter.<br><span style="color:#6d5dfc">Plan better.</span></h1>
+<p>Upload your syllabus, set your exam date and available time, and let StudySync AI build a personalized study timetable with smart breaks, revision and productive-time suggestions.</p>
+<div class="heroBtns"><button class="btn" onclick="document.querySelector('#planner').scrollIntoView({behavior:'smooth'})">Try the Prototype</button><button class="btn alt" onclick="loadDemo()">Load Demo Student</button></div>
+</div>
+<div class="preview">
+<h3>Today's AI Plan</h3>
+<div class="timeItem"><span>4:00 – 5:00 PM</span><b>📘 Mathematics</b></div>
+<div class="timeItem"><span>5:00 – 5:15 PM</span><b>☕ Smart Break</b></div>
+<div class="timeItem"><span>5:15 – 6:15 PM</span><b>📗 Economics</b></div>
+<div class="timeItem"><span>6:45 – 7:45 PM</span><b>📙 Accountancy</b></div>
+<div class="statrow" style="margin-top:18px"><div class="stat">Study<b>2.5h</b></div><div class="stat">Streak<b>🔥 7 days</b></div><div class="stat">Progress<b>64%</b></div></div>
+</div>
+</section>
+
+<main>
+<h2 id="dashboard" class="sectionTitle">Student Dashboard</h2>
+<div class="grid">
+<div class="card"><h3>Today's Progress</h3><h1 id="progressText">64%</h1><div class="progress"><i id="progressBar"></i></div><p class="muted">Keep going! You're closer to your goal.</p></div>
+<div class="card"><h3>Next Exam</h3><h1 id="examText">30 days</h1><p class="muted">Until your selected exam date.</p></div>
+<div class="card"><h3>Study Streak 🔥</h3><h1>7 days</h1><p class="muted">Consistency creates results.</p></div>
+</div>
+
+<h2 id="planner" class="sectionTitle">AI Study Planner</h2>
+<div class="card">
+<div class="tabs">
+<button class="tab active" onclick="showTab('manual',this)">Enter Syllabus</button>
+<button class="tab" onclick="showTab('upload',this)">Upload Syllabus</button>
+</div>
+<div id="manual" class="panel active">
+<div class="form">
+<input id="subject" placeholder="Subject (e.g. Accountancy)" />
+<input id="examDate" type="date" />
+<input id="hours" type="number" min="1" max="12" placeholder="Study hours per day" />
+<select id="startTime"><option value="16">Preferred start: 4:00 PM</option><option value="6">Preferred start: 6:00 AM</option><option value="18">Preferred start: 6:00 PM</option></select>
+<textarea id="topics" placeholder="Enter chapters/topics separated by commas"></textarea>
+</div>
+<button class="btn" style="margin-top:15px" onclick="generatePlan()">✨ Generate AI Timetable</button>
+</div>
+<div id="upload" class="panel">
+<p class="muted">For this prototype, select a PDF/image. The filename is saved and you can still enter your subjects manually for timetable generation.</p>
+<input type="file" id="syllabusFile" accept=".pdf,image/*" onchange="saveFileName()" />
+<div id="fileStatus" class="result">No file selected.</div>
+</div>
+<div id="planResult" class="result"><b>Your AI timetable will appear here.</b></div>
+</div>
+
+<h2 id="balance" class="sectionTitle">Smart Time Balance</h2>
+<div class="card">
+<p class="muted">Set your planned social-media time and enter the time you have already used. StudySync AI will suggest productive ways to use your remaining time.</p>
+<div class="form">
+<input id="socialLimit" type="number" value="120" placeholder="Daily social media limit (minutes)" />
+<input id="socialUsed" type="number" value="60" placeholder="Social media used (minutes)" />
+</div>
+<button class="btn" style="margin-top:15px" onclick="timeBalance()">Calculate My Time</button>
+<div id="balanceResult" class="result"></div>
+</div>
+
+<h2 id="assistant" class="sectionTitle">AI Study Assistant</h2>
+<div class="card">
+<div id="chat" class="chat"><div class="msg ai">Hi! I'm StudySync AI. Ask me what you should study today or how to plan your revision.</div></div>
+<div class="chatInput"><input id="chatText" placeholder="Ask StudySync AI..." onkeydown="if(event.key==='Enter')sendChat()" /><button class="btn" onclick="sendChat()">Send</button></div>
+</div>
+</main>
+
+<script>
+const saved=JSON.parse(localStorage.getItem('studysync')||'{}');
+if(saved.subject) subject.value=saved.subject;
+function showTab(id,el){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');el.classList.add('active')}
+function saveFileName(){let f=syllabusFile.files[0];fileStatus.innerHTML=f?'📄 Selected syllabus: <b>'+f.name+'</b>':'No file selected.'}
+function fmt(h){h=((h%24)+24)%24;let ap=h>=12?'PM':'AM',x=h%12||12;return x+':00 '+ap}
+function generatePlan(){
+ let s=subject.value||'Your Subject', h=Math.max(1,Math.min(12,Number(hours.value)||3)), start=Number(startTime.value), t=(topics.value||'Chapter 1, Chapter 2, Revision, Practice Questions').split(',').map(x=>x.trim()).filter(Boolean);
+ let html='<h3>🤖 Your Personalized AI Timetable</h3>';
+ let cur=start;
+ for(let i=0;i<Math.ceil(h);i++){
+   let end=cur+1, topic=t[i%t.length];
+   html+=`<div class="timeItem"><span>${fmt(cur)} – ${fmt(end)}</span><b>📚 ${s}: ${topic}</b></div>`;
+   cur=end;
+   if(i<Math.ceil(h)-1){let bEnd=cur+0.25;html+=`<div class="timeItem"><span>${fmt(cur)} – ${fmt(bEnd)}</span><b>☕ Rest & Refresh (15 min)</b></div>`;cur=bEnd}
+ }
+ planResult.innerHTML=html+'<button class="btn alt" onclick="generatePlan()">Regenerate AI Plan</button>';
+ if(examDate.value){let d=Math.max(0,Math.ceil((new Date(examDate.value)-new Date())/86400000));examText.textContent=d+' days'}
+ localStorage.setItem('studysync',JSON.stringify({subject:subject.value}));
+}
+function timeBalance(){
+ let limit=Math.max(0,Number(socialLimit.value)||0), used=Math.max(0,Number(socialUsed.value)||0), left=Math.max(0,limit-used);
+ let ideas=left>=60?[['Revise one chapter','30 min'],['Solve practice questions','20 min'],['Take a healthy walk','15 min']]:left>=30?[['Quick revision','20 min'],['Review flashcards','10 min']]:[['Review your notes','10 min'],['Plan tomorrow','5 min']];
+ let html=`<h3>⏳ ${left} productive minutes available</h3><p>You planned ${limit} minutes of social-media time and have used ${used} minutes. Here are some optional productive ideas:</p>`;
+ ideas.forEach((x,i)=>html+=`<div class="suggestion"><span><b>${x[0]}</b><br><small>${x[1]}</small></span><button class="btn alt" onclick="addTask('${x[0]}')">Add to Plan</button></div>`);
+ balanceResult.innerHTML=html;
+}
+function addTask(x){alert(x+' added to today’s study plan! (Prototype)')}
+function sendChat(){
+ let q=chatText.value.trim();if(!q)return;
+ chat.innerHTML+=`<div class="msg user">${q}</div>`;
+ let a=/what.*study|study today/i.test(q)?'Based on your plan, start with your most difficult upcoming chapter, then take a 15-minute break and move to revision.':/revision|exam/i.test(q)?'Try this: 45 minutes focused revision, 15 minutes break, then 30 minutes of practice questions.': 'Great question! Break the topic into small parts, study the hardest part first, and test yourself at the end.';
+ chat.innerHTML+=`<div class="msg ai">${a}</div>`;chatText.value='';chat.scrollTop=chat.scrollHeight;
+}
+function loadDemo(){subject.value='Class 12 Accountancy';hours.value=3;topics.value='Partnership Fundamentals, Goodwill, Change in Profit Sharing Ratio';generatePlan();timeBalance()}
+timeBalance();
+</script>
+</body>
+</html>
